@@ -13,15 +13,13 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## LINKS
 
-<>
-
 ## Carregar pacotes 
 
 ```{r etapas, include=TRUE}
-# Carregar pacotes -------------------------------------------------------
 library(ggplot2)
 library(dplyr)
 ```
+
 
 ## Dados 
 
