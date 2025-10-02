@@ -1,0 +1,38 @@
+---
+title: "AULA DE GGPLOT2 - SCRIPT EXTRA"
+author: "Professores Hernani Ramos & Diogo Rocha"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    df_print: paged
+---
+
+```{r setup, include=TRUE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Objetivos de Aprendizagem
+- Dominar os principais tipos de gráficos com **ggplot2**  
+- Construir **tabelas-resumo** para interpretação inicial dos dados  
+- Usar visualização como **ferramenta exploratória de hipóteses**  
+
+
+# 1. Introdução à Visualização Exploratória
+
+A visualização de dados é o primeiro passo para **entender padrões, identificar outliers e levantar hipóteses**.  
+Ela se diferencia da visualização comunicativa, pois o foco não é "embelezar", mas **explorar**.  
+
+```{r tidyverse, message=FALSE, warning=FALSE}
+library(tidyverse)
+
+# Criando dataset fictício de encalhes
+set.seed(123)
+encalhes <- tibble(
+  municipio = sample(c("Ilhéus", "Itacaré", "Una"), 100, replace = TRUE),
+  especie   = sample(c("Jubarte", "Golfinho", "Toninha"), 100, replace = TRUE),
+  comprimento = rnorm(100, mean = 350, sd = 50)
+)
+
+head(encalhes)
+```
+  

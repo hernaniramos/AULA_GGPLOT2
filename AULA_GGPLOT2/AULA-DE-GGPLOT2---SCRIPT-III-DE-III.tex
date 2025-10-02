@@ -1,0 +1,534 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={AULA DE GGPLOT2 - SCRIPT III DE III},
+  pdfauthor={Prof.~Hernani Ramos},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{AULA DE GGPLOT2 - SCRIPT III DE III}
+\author{Prof.~Hernani Ramos}
+\date{2025-10-02}
+
+\begin{document}
+\maketitle
+
+\section{AULA: Construção de gráficos no ggplot2 usando
+camadas}\label{aula-construuxe7uxe3o-de-gruxe1ficos-no-ggplot2-usando-camadas}
+
+\subsection{CONECTAR PACOTES}\label{conectar-pacotes}
+
+Contexto: Fisiologia de Palmeiras em diferentes habitats
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'dplyr' was built under R version 4.3.1
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attaching package: 'dplyr'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:stats':
+## 
+##     filter, lag
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union
+\end{verbatim}
+
+\subsection{GERAR DADOS}\label{gerar-dados}
+
+\begin{itemize}
+\tightlist
+\item
+  Criamos um dataset fictício, parecido em estrutura ao \textbf{mpg}
+\item
+  mas com variáveis ecológicas/fisiológicas de palmeiras.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)  }\CommentTok{\# reprodutibilidade}
+
+\NormalTok{palmeiras }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{especie =} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Euterpe\_edulis"}\NormalTok{, }\StringTok{"Bactris\_gasipaes"}\NormalTok{, }
+                     \StringTok{"Attalea\_speciosa"}\NormalTok{, }\StringTok{"Syagrus\_romanzoffiana"}\NormalTok{), }\DecValTok{120}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{altura =} \FunctionTok{round}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{120}\NormalTok{, }\AttributeTok{mean =} \DecValTok{12}\NormalTok{, }\AttributeTok{sd =} \DecValTok{3}\NormalTok{), }\DecValTok{1}\NormalTok{),   }\CommentTok{\# altura em metros}
+  \AttributeTok{diametro =} \FunctionTok{round}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{120}\NormalTok{, }\AttributeTok{mean =} \DecValTok{25}\NormalTok{, }\AttributeTok{sd =} \DecValTok{6}\NormalTok{), }\DecValTok{1}\NormalTok{), }\CommentTok{\# diâmetro do caule (cm)}
+  \AttributeTok{area\_foliar =} \FunctionTok{round}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{120}\NormalTok{, }\AttributeTok{mean =} \FloatTok{2.5}\NormalTok{, }\AttributeTok{sd =} \FloatTok{0.7}\NormalTok{), }\DecValTok{2}\NormalTok{), }\CommentTok{\# m² por folha}
+  \AttributeTok{taxa\_fotossintese =} \FunctionTok{round}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(}\DecValTok{120}\NormalTok{, }\AttributeTok{mean =} \DecValTok{10}\NormalTok{, }\AttributeTok{sd =} \DecValTok{3}\NormalTok{), }\DecValTok{2}\NormalTok{), }\CommentTok{\# μmol CO2 m{-}2 s{-}1}
+  \AttributeTok{habitat =} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Restinga"}\NormalTok{, }\StringTok{"Mata Atlântica"}\NormalTok{, }\StringTok{"Cerrado"}\NormalTok{), }\DecValTok{120}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{idade =} \FunctionTok{sample}\NormalTok{(}\DecValTok{5}\SpecialCharTok{:}\DecValTok{80}\NormalTok{, }\DecValTok{120}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{) }\CommentTok{\# idade estimada (anos)}
+\NormalTok{)}
+\FunctionTok{glimpse}\NormalTok{(palmeiras)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 120
+## Columns: 7
+## $ especie           <chr> "Attalea_speciosa", "Attalea_speciosa", "Attalea_spe~
+## $ altura            <dbl> 13.1, 10.5, 11.0, 8.9, 8.8, 12.9, 13.3, 12.2, 14.8, ~
+## $ diametro          <dbl> 18.6, 32.6, 22.9, 19.8, 23.6, 23.8, 31.7, 25.5, 29.5~
+## $ area_foliar       <dbl> 2.00, 1.97, 1.84, 1.76, 2.19, 2.73, 1.09, 2.65, 3.37~
+## $ taxa_fotossintese <dbl> 15.34, 10.86, 10.38, 13.82, 7.84, 8.65, 17.19, 10.03~
+## $ habitat           <chr> "Restinga", "Restinga", "Cerrado", "Cerrado", "Cerra~
+## $ idade             <int> 77, 39, 38, 67, 80, 53, 39, 33, 75, 49, 38, 77, 51, ~
+\end{verbatim}
+
+\subsection{2) MAPEAMENTO}\label{mapeamento}
+
+\begin{itemize}
+\tightlist
+\item
+  Aqui definimos o \emph{canvas} inicial: quais dados e quais variáveis
+\item
+  ficam nos eixos. É o ``esqueleto'' do gráfico.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p0 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(palmeiras, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ diametro, }\AttributeTok{y =}\NormalTok{ taxa\_fotossintese))}
+\NormalTok{p0  }\CommentTok{\# Mostra apenas os eixos, sem geometria}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-3-1.pdf}}
+
+\subsection{3) GEOMETRIAS}\label{geometrias}
+
+\begin{itemize}
+\tightlist
+\item
+  A camada geom define ``o que será desenhado''.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\OtherTok{\textless{}{-}}\NormalTok{ p0 }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{()}
+\NormalTok{p1}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-4-1.pdf}}
+
+\section{\texorpdfstring{Agora incrementamos com mapeamento de cor pela
+variável categórica
+\textbf{habitat}}{Agora incrementamos com mapeamento de cor pela variável categórica habitat}}\label{agora-incrementamos-com-mapeamento-de-cor-pela-variuxe1vel-categuxf3rica-habitat}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p2 }\OtherTok{\textless{}{-}}\NormalTok{ p0 }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{colour =}\NormalTok{ habitat), }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.8}\NormalTok{)}
+\NormalTok{p2}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-5-1.pdf}}
+
+\subsection{4) ESTATÍSTICAS}\label{estatuxedsticas}
+
+\begin{itemize}
+\tightlist
+\item
+  Podemos adicionar resumos estatísticos: regressões, médias,
+  intervalos.
+\item
+  geom\_smooth é um exemplo clássico (linha de tendência).
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p3 }\OtherTok{\textless{}{-}}\NormalTok{ p0 }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{colour =}\NormalTok{ habitat), }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.7}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{colour =} \StringTok{"black"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{)}
+\NormalTok{p3}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-6-1.pdf}}
+
+\section{5) FACETAS}\label{facetas}
+
+\begin{itemize}
+\tightlist
+\item
+  Facetas dividem o gráfico em painéis para comparar grupos.
+\item
+  Exemplo: facetas por espécie de palmeira.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p4 }\OtherTok{\textless{}{-}}\NormalTok{ p0 }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{colour =}\NormalTok{ habitat), }\AttributeTok{size =} \DecValTok{2}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.7}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{colour =} \StringTok{"darkgreen"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ especie)}
+\NormalTok{p4}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-7-1.pdf}}
+
+\subsection{6) ESCALAS}\label{escalas}
+
+\begin{itemize}
+\tightlist
+\item
+  Escalas controlam aparência: cores, intervalos dos eixos,
+\item
+  transformações log, paletas.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p5 }\OtherTok{\textless{}{-}}\NormalTok{ p0 }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{colour =}\NormalTok{ habitat), }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.8}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{colour =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_colour\_brewer}\NormalTok{(}\AttributeTok{palette =} \StringTok{"Dark2"}\NormalTok{) }\SpecialCharTok{+}   \CommentTok{\# paleta mais ecológica}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{name =} \StringTok{"Diâmetro do caule (cm)"}\NormalTok{, }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\DecValTok{10}\NormalTok{, }\DecValTok{40}\NormalTok{, }\DecValTok{5}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{name =} \StringTok{"Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)"}\NormalTok{)}
+\NormalTok{p5}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <bb>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <bb>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <bb>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa fotossintética (μmol CO₂ m⁻² s⁻¹)' in 'mbcsToSbcs':
+## dot substituted for <bb>
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-8-1.pdf}}
+
+\subsection{7) COORDENADAS}\label{coordenadas}
+
+\begin{itemize}
+\tightlist
+\item
+  coord\_flip inverte eixos, coord\_equal mantém proporção,
+\item
+  útil para interpretar melhor certas relações.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p6 }\OtherTok{\textless{}{-}}\NormalTok{ p0 }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{colour =}\NormalTok{ habitat), }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.8}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{colour =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{()}
+\NormalTok{p6}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-9-1.pdf}}
+
+\subsection{8) TEMA}\label{tema}
+
+\begin{itemize}
+\tightlist
+\item
+  O tema é a ``roupa do gráfico'': estilo de fundo, fontes,
+\item
+  posição de legenda, títulos.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p7 }\OtherTok{\textless{}{-}}\NormalTok{ p0 }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{colour =}\NormalTok{ habitat), }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.8}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{colour =} \StringTok{"darkred"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_colour\_brewer}\NormalTok{(}\AttributeTok{palette =} \StringTok{"Dark2"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Relação entre diâmetro do caule e taxa fotossintética"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Dados simulados de fisiologia de palmeiras em diferentes habitats"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Diâmetro (cm)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)"}\NormalTok{,}
+    \AttributeTok{colour =} \StringTok{"Habitat"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{12}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{14}\NormalTok{),}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}
+\NormalTok{  )}
+\NormalTok{p7}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <bb>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <bb>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <bb>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <e2>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <81>
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
+## conversion failure on 'Taxa de fotossíntese (μmol CO₂ m⁻² s⁻¹)' in
+## 'mbcsToSbcs': dot substituted for <bb>
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{AULA-DE-GGPLOT2---SCRIPT-III-DE-III_files/figure-latex/unnamed-chunk-10-1.pdf}}
+
+\begin{itemize}
+\tightlist
+\item
+  wELL DONE !!!
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,16 @@
+---
+title: "Qual teste estatístico devo usar?"
+author: "Hernani Ramos"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=TRUE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+
+![](https://marcoarmello.wordpress.com/wp-content/uploads/2012/05/teste-estatistico-marco-mello.001.png)
+

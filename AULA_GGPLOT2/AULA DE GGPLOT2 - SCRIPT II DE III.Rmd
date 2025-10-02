@@ -1,0 +1,209 @@
+---
+title: "AULA DE GGPLOT2 - SCRIPT II DE III"
+author: "Prof. Hernani Ramos"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## LINKS
+
+<>
+
+## Carregar pacotes 
+
+```{r etapas, include=TRUE}
+# Carregar pacotes -------------------------------------------------------
+library(ggplot2)
+library(dplyr)
+```
+
+## Dados 
+
+usaremos o conjunto 'mpg' (veículos) que já vem no ggplot2
+
+```{r dados, include=TRUE}
+glimpse(mpg)  # dados só para ver a estrutura (opcional)
+```
+
+## ETAPA
+
+- CANVAS: definir dados e mapeamentos globais (a camada base)
+- Aqui dizemos "sobre qual dados trabalhamos" e mapeamos x e y globais.
+- Nada é desenhado até adicionarmos geometrias.
+
+```{r ggplot, include=TRUE}
+p0 <- ggplot(mpg, aes(x = displ, y = hwy)) # Nada é desenhado até adicionarmos geometrias.
+p0 # imprimir p0 vai mostrar uma "lona" em branco com eixos
+```
+
+## ETAPA 1 
+
+- GEOMETRIA BÁSICA (geom_point: scatterplot)
+- Adicionamos pontos; camada mais básica para explorar relação entre duas variáveis.
+
+```{r etapa1, include=TRUE}
+p1 <- p0 + geom_point()
+p1  # agora vemos os pontos
+```
+
+## ETAPA 2 - AESTÉTICAS: 
+- color e size como mapeamentos (aes) vs parâmetros fixos
+- Mapeamento dentro de aes() faz legenda automática e mapeia por variável.
+- Parâmetros fora de aes() (ex.: color = "red") são constantes.
+- Nota: 'class' é categórica — gera cores por categoria; 'cyl' é numérico — varia o tamanho.
+
+```{r etapa2, include=TRUE}
+p2 <- ggplot(mpg, aes(x = displ, y = hwy, colour = class, size = cyl)) +
+  geom_point()
+p2
+```
+
+## ETAPA 3 
+- OVERRIDE DE AESTÉTICAS EM UMA GEOMETRIA
+- Pode-se ter mapeamento global e sobrescrever numa geom específica.
+- Observação: **geom_smooth** recebe group=1 para calcular uma linha única se class não for desejada.
+```{r etapa3, include=TRUE}
+p3 <- ggplot(mpg, aes(x = displ, y = hwy, colour = class)) +
+  geom_point(aes(size = cyl)) +        # size mapeado só para points
+  geom_smooth(aes(group = 1), method = "loess", se = TRUE)  # suavização global
+p3
+```
+
+## ETAPA 4 
+- ORDEM DAS CAMADAS IMPORTA
+- A camada adicionada por último fica "por cima".
+- Ex.: queremos a linha de tendência POR TRÁS dos pontos -> adicionamos geom_smooth primeiro.
+
+```{r etapa4, include=TRUE}
+p4 <- ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_smooth(method = "lm", se = FALSE, size = 1.2, colour = "steelblue") + # atrás
+  geom_point(aes(colour = class), alpha = 0.8, size = 2)                   # na frente
+p4
+```
+
+## ETAPA 5 
+
+- STATS E SUMMARIES (stat_summary / geom_bar com stat)
+ - Exemplos de camadas que agregam: média por grupo, contagem, etc.
+ - Vamos calcular média de hwy por número de cilindros (cyl).
+ 
+```{r etapa5, include=TRUE}
+media_cyl <- mpg %>%
+  group_by(cyl) %>%
+  summarise(hwy_mean = mean(hwy), n = n())
+media_cyl
+
+# plotar barras das médias usando stat="identity" (dados já agregados)
+p5 <- ggplot(media_cyl, aes(x = factor(cyl), y = hwy_mean)) +
+  geom_col(width = 0.6) +   # geom_col = geom_bar(stat = "identity")
+  geom_text(aes(label = round(hwy_mean,1)), vjust = -0.5)
+p5
+```
+
+## ETAPA 6 
+- FACETS (pegar subplots por categoria)
+- facet_wrap para dividir o gráfico por facetas; útil para comparar padrões.
+
+```{r etapa6, include=TRUE}
+p6 <- ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(aes(colour = drv), alpha = 0.6) +
+  facet_wrap(~ manufacturer, scales = "free_y", ncol = 4)  # muitas facetas -> ajustar
+p6
+```
+
+## ETAPA 7
+- SCALES (trocando paletas, transformando eixos)
+- scale_* controlam como valores numéricos e categóricos são mostrados.
+```{r etapa7, include=TRUE}
+p7 <- ggplot(mpg, aes(x = displ, y = hwy, colour = class)) +
+  geom_point(size = 2, alpha = 0.9) +
+  scale_colour_brewer(palette = "Set1") +   # paleta clássica para categorias
+  scale_x_continuous(name = "Deslocamento (L)", breaks = seq(1,7,1)) +
+  scale_y_continuous(name = "Consumo rodoviário (mpg)")
+p7
+```
+
+## ETAPA 8 
+- COORDINATES (coord_flip, coord_fixed)
+- coord_flip troca eixos x/y (útil para barras horizontais)
+
+```{r etapa8, include=TRUE}
+p8 <- ggplot(media_cyl, aes(x = factor(cyl), y = hwy_mean)) +
+  geom_col() +
+  coord_flip() +
+  labs(x = "Cilindros", y = "Média hwy")
+p8
+```
+
+## ETAPA 9
+
+- ANOTAÇÕES (annotate / geom_text)
+- Adicionar texto ou retângulos para destacar pontos de interesse
+
+```{r etapa9, include=TRUE}
+p9 <- ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, colour = "darkred") +
+  annotate("text", x = 6.0, y = 40, label = "Tendência positiva", size = 4, hjust = 0)
+p9
+```
+
+## ETAPA 10 
+- THEMES (theme_* e ajustes finos)
+- Theme controla aparência: fundo, legendas, fontes.
+
+```{r etapa10, include=TRUE}
+p10 <- ggplot(mpg, aes(x = displ, y = hwy, colour = class)) +
+  geom_point(size = 2, alpha = 0.8) +
+  labs(title = "Relação entre deslocamento e consumo",
+       subtitle = "Dados: dataset mpg (ggplot2)",
+       caption = "Exemplo didático",
+       x = "Deslocamento (L)", y = "hwy (mpg)",
+       colour = "Classe do veículo") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "italic"),
+        legend.position = "bottom")
+p10
+```
+
+## ETAPA 11 
+
+- GUIDES E LEGENDAS (customizar guias)
+- guides + guide_legend permitem controlar ordem e aparência da legenda.
+
+```{r etapa11, include=TRUE}
+p11 <- p10 +
+  guides(colour = guide_legend(title.position = "top", nrow = 1, byrow = TRUE))
+p11
+```
+
+## ETAPA 12 
+- SALVAR O GRÁFICO
+- ggsave salva o último plot ou um objeto ggplot específico.
+
+```{r etapa12, include=TRUE}
+ggsave("grafico_exemplo_ggplot.png", plot = p11, width = 10, height = 6, dpi = 300)
+```
+
+## EXTRAS 
+- diferenças práticas entre mapping global e local
+- mapping global: ggplot(data, aes(...)) -> herdado por todas as geoms.
+- mapping local: geom_point(aes(...), ...) -> afeta apenas essa geom.
+- Exemplo prático:
+
+```{r extra, include=TRUE}
+p_extra <- ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(aes(colour = factor(cyl))) +         # color só para pontos
+  geom_smooth(method = "lm", se = FALSE) +        # aproveita mapping global
+  labs(colour = "Cilindros")
+p_extra
+```
+
+Well Done!!!
